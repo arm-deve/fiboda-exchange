@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود و ثبت‌نام - فیبودا ترید</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-vazir min-h-screen overflow-x-hidden bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="loader"></div>
+    </div>
+
+    <!-- Overlay برای سایدبار -->
+    <div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 z-40 bg-black/50 opacity-0 invisible transition-all duration-300"></div>
+
+    <!-- Navigation - همان منوی اصلی -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+      <div class="container mx-auto px-2 sm:px-3 md:px-4">
+        <div class="flex justify-between items-center h-14 md:h-16">
+          <!-- Logo -->
+          <div class="flex-shrink-0">
+            <a href="#" class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+              <img src="https://fiboda.exchange/storage/images/company_logo_18_41_32.png" 
+                   class="h-8 md:h-10 w-auto" 
+                   alt="فیبودا ترید" 
+                   loading="eager">
+              <span class="text-lg md:text-xl font-bold text-gray-900 dark:text-white hidden xs:inline">فیبودا</span>
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:flex flex-1 justify-center mr-4 md:mr-8">
+            <div class="flex space-x-0 md:space-x-1">
+              <a href="index.html" class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+                <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+                  <i class="fas fa-home text-blue-500 dark:text-blue-400 text-sm md:text-base"></i>
+                  <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base">صفحه اصلی</span>
+                </div>
+                <div class="absolute bottom-0 right-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></div>
+              </a>
+
+              <a href="copy-trading.html" class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+                <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+                  <i class="fas fa-users text-green-500 dark:text-green-400 text-sm md:text-base"></i>
+                  <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base">کپی ترید</span>
+                </div>
+                <div class="absolute bottom-0 right-0 w-0 h-0.5 bg-green-500 group-hover:w-full transition-all duration-300"></div>
+              </a>
+
+              <a href="trade.html" class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+                <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+                  <i class="fas fa-exchange-alt text-yellow-500 dark:text-yellow-400 text-sm md:text-base"></i>
+                  <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base">صرافی</span>
+                </div>
+                <div class="absolute bottom-0 right-0 w-0 h-0.5 bg-yellow-500 group-hover:w-full transition-all duration-300"></div>
+              </a>
+
+              <div class="relative group">
+                <button class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+                  <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+                    <i class="fas fa-headset text-pink-500 dark:text-pink-400 text-sm md:text-base"></i>
+                    <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base">پشتیبانی</span>
+                    <i class="fas fa-chevron-down text-xs text-gray-500 dark:text-gray-400"></i>
+                  </div>
+                </button>
+                <div class="absolute right-0 mt-2 w-40 md:w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10">
+                  <a href="#" target="_blank" class="flex items-center px-3 md:px-4 py-2 md:py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm md:text-base">
+                    <i class="fab fa-telegram ml-2 md:ml-3 text-blue-500"></i>
+                    <span>تلگرام</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Section -->
+          <div class="flex items-center space-x-2 md:space-x-3 lg:space-x-4 space-x-reverse">
+            <!-- Language Selector -->
+            <div class="relative group">
+              <button id="language-toggle" class="nav-item group relative px-2 md:px-3 py-1 md:py-2 rounded-lg transition-all duration-300">
+                <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+                  <i class="fas fa-globe text-purple-500 dark:text-purple-400 text-sm md:text-base"></i>
+                  <span id="current-language" class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base hidden sm:inline">
+                    فارسی
+                  </span>
+                  <i class="fas fa-chevron-down text-xs text-gray-500 dark:text-gray-400"></i>
+                </div>
+              </button>
+              <div id="language-dropdown" class="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-20">
+                <button data-lang="fa" class="lang-option w-full text-right flex items-center px-3 md:px-4 py-2 md:py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm md:text-base">
+                  <span class="ml-2">🇮🇷</span>
+                  <span>فارسی</span>
+                </button>
+                <button data-lang="en" class="lang-option w-full text-right flex items-center px-3 md:px-4 py-2 md:py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm md:text-base">
+                  <span class="ml-2">🇺🇸</span>
+                  <span>English</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="theme-toggle p-1 md:p-2">
+              <i id="theme-icon" class="fas fa-moon text-gray-700 dark:text-yellow-400 text-base md:text-lg"></i>
+            </button>
+
+         
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="lg:hidden p-1 md:p-2">
+              <div class="hamburger w-6 h-5 md:w-7 md:h-6">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobile-sidebar" class="mobile-sidebar fixed top-0 right-0 h-full w-full sm:w-80 bg-white dark:bg-gray-900 shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto">
+      <div class="p-4 md:p-6">
+        <!-- Sidebar Header -->
+        <div class="flex items-center justify-between mb-6 md:mb-8">
+          <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+            <img src="https://fiboda.exchange/storage/images/company_logo_18_41_32.png" 
+                 class="h-8 md:h-10 w-auto" 
+                 alt="فیبودا ترید">
+            <span class="text-lg md:text-xl font-bold">فیبودا</span>
+          </div>
+          <button id="close-sidebar" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 p-1 md:p-2">
+            <i class="fas fa-times text-xl md:text-2xl"></i>
+          </button>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav class="space-y-1 md:space-y-2">
+          <a href="index.html" class="flex items-center space-x-2 md:space-x-3 space-x-reverse p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-home text-blue-600 dark:text-blue-400 text-sm md:text-base"></i>
+            </div>
+            <span class="flex-1 text-sm md:text-base">صفحه اصلی</span>
+          </a>
+
+          <a href="copy-trading.html" class="flex items-center space-x-2 md:space-x-3 space-x-reverse p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-users text-green-600 dark:text-green-400 text-sm md:text-base"></i>
+            </div>
+            <span class="flex-1 text-sm md:text-base">کپی ترید</span>
+          </a>
+
+          <a href="trade.html" class="flex items-center space-x-2 md:space-x-3 space-x-reverse p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-exchange-alt text-yellow-600 dark:text-yellow-400 text-sm md:text-base"></i>
+            </div>
+            <span class="flex-1 text-sm md:text-base">صرافی</span>
+          </a>
+
+          <!-- Support Menu -->
+          <div class="mb-1 md:mb-2">
+            <button id="mobile-support-toggle" class="w-full flex items-center justify-between p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+                <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-headset text-pink-600 dark:text-pink-400 text-sm md:text-base"></i>
+                </div>
+                <span class="text-sm md:text-base">پشتیبانی</span>
+              </div>
+              <i id="mobile-support-icon" class="fas fa-chevron-down transition-transform duration-300 text-sm md:text-base"></i>
+            </button>
+            <div id="mobile-support-menu" class="pr-10 md:pr-12 mt-1 overflow-hidden max-h-0 transition-all duration-300">
+              <a href="https://telegram.org/" target="_blank" class="flex items-center py-2 md:py-3 px-3 md:px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm md:text-base">
+                <i class="fab fa-telegram ml-2 md:ml-3 text-blue-500"></i>
+                <span>تلگرام</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Language Selector in Mobile -->
+          <div class="mb-1 md:mb-2">
+            <button id="mobile-language-toggle" class="w-full flex items-center justify-between p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+                <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-globe text-purple-600 dark:text-purple-400 text-sm md:text-base"></i>
+                </div>
+                <span class="text-sm md:text-base">زبان</span>
+              </div>
+              <i id="mobile-language-icon" class="fas fa-chevron-down transition-transform duration-300 text-sm md:text-base"></i>
+            </button>
+            <div id="mobile-language-menu" class="pr-10 md:pr-12 mt-1 overflow-hidden max-h-0 transition-all duration-300">
+              <button data-lang="fa" class="mobile-lang-option w-full text-right flex items-center py-2 md:py-3 px-3 md:px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm md:text-base">
+                <span class="ml-2">🇮🇷</span>
+                <span>فارسی</span>
+              </button>
+              <button data-lang="en" class="mobile-lang-option w-full text-right flex items-center py-2 md:py-3 px-3 md:px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm md:text-base">
+                <span class="ml-2">🇺🇸</span>
+                <span>English</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Divider -->
+        <div class="my-4 md:my-6 border-t border-gray-200 dark:border-gray-700"></div>
+
+        <!-- Theme Toggle in Mobile -->
+        <button id="mobile-theme-toggle" class="w-full flex items-center justify-between p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors mb-2 md:mb-3">
+          <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0">
+              <i id="mobile-theme-icon" class="fas fa-moon text-gray-700 dark:text-yellow-400 text-sm md:text-base"></i>
+            </div>
+            <span class="text-sm md:text-base">تغییر تم</span>
+          </div>
+        </button>
+
+        <!-- Auth Buttons -->
+      
+      </div>
+    </div>
+
+    <!-- Main Content - بخش احراز هویت -->
+    <main class="min-h-screen py-8 md:py-16 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <!-- هدر بخش احراز هویت -->
+            <div class="text-center mb-8 md:mb-12 animate-fade-in">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+                    <span class="text-gradient">به جمع تریدرهای فیبودا</span>
+                    <br>
+                    <span class="text-gray-800 dark:text-white">بپیوندید</span>
+                </h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
+                    وارد دنیای معاملات اجتماعی شوید و از تجربه بهترین‌ها بهره‌مند شوید
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12">
+                <!-- بخش تصویر و توضیحات -->
+                <div class="lg:w-1/2 animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="card-hover rounded-2xl p-6 md:p-8 glass-effect">
+                        <div class="relative">
+                            <img src="https://fiboda.exchange/images/copytrading-animated.svg" 
+                                 alt="ربات معاملاتی فیبودا" 
+                                 class="w-full h-auto max-h-64 md:max-h-80 object-contain animate-float">
+                            
+                            <div class="absolute -top-4 -right-4 w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center animate-pulse-glow">
+                                <i class="fas fa-rocket text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 ml-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                                        <i class="fas fa-chart-line text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">کپی ترید حرفه‌ای</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">از بهترین تریدرها کپی کنید و سود خود را چند برابر نمایید</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 ml-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center">
+                                        <i class="fas fa-shield-alt text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">امنیت بالا</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">اطلاعات شما با پیشرفته‌ترین روش‌های رمزنگاری محافظت می‌شود</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 ml-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-pink-500 flex items-center justify-center">
+                                        <i class="fas fa-bolt text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">سرعت بالا</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">معاملات با سرعت بالا و تاخیر کمتر از ۱۰ میلی‌ثانیه</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش فرم‌های احراز هویت -->
+                <div class="lg:w-1/2 w-full max-w-md animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="card-hover rounded-2xl overflow-hidden bg-white dark:bg-gray-800 shadow-2xl">
+                        <!-- تب‌های سوییچ -->
+                        <div class="flex border-b border-gray-200 dark:border-gray-700">
+                            <button id="login-tab" class="tab-active flex-1 py-4 text-lg font-semibold transition-all duration-300">
+                                <i class="fas fa-sign-in-alt ml-2"></i>
+                                ورود به حساب
+                            </button>
+                            <button id="register-tab" class="flex-1 py-4 text-lg font-semibold text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-900 transition-all duration-300">
+                                <i class="fas fa-user-plus ml-2"></i>
+                                ثبت‌نام جدید
+                            </button>
+                        </div>
+                        
+                        <!-- محتوای فرم‌ها -->
+                        <div class="p-6 md:p-8">
+                            <!-- فرم ورود -->
+                            <form id="login-form" class="space-y-6">
+                                <div class="text-center mb-6">
+                                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white">خوش آمدید!</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 mt-2">لطفا اطلاعات حساب خود را وارد کنید</p>
+                                </div>
+                                
+                                <div>
+                                    <label for="login-email" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                        <i class="fas fa-envelope ml-2 text-blue-500"></i>
+                                        آدرس ایمیل
+                                    </label>
+                                    <input type="email" id="login-email" class="form-input w-full p-4 rounded-lg" placeholder="example@email.com" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="login-password" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                        <i class="fas fa-lock ml-2 text-blue-500"></i>
+                                        رمز عبور
+                                    </label>
+                                    <input type="password" id="login-password" class="form-input w-full p-4 rounded-lg" placeholder="رمز عبور خود را وارد کنید" required>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="remember-me" class="w-4 h-4 text-blue-600 rounded">
+                                        <label for="remember-me" class="mr-2 text-gray-600 dark:text-gray-300 text-sm">مرا به خاطر بسپار</label>
+                                    </div>
+                                    <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm transition-colors">
+                                        رمز عبور را فراموش کرده‌اید؟
+                                    </a>
+                                </div>
+                                
+                                <button type="submit" class="btn-gradient w-full py-4 rounded-lg text-lg font-semibold relative overflow-hidden group">
+                                    <span class="relative z-10">ورود به حساب</span>
+                                    <div class="absolute inset-0 shimmer-bg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    <i class="fas fa-arrow-left mr-2 relative z-10"></i>
+                                </button>
+                                
+                                <div class="text-center mt-6">
+                                    <p class="text-gray-600 dark:text-gray-300">
+                                        حساب کاربری ندارید؟
+                                        <a href="#register" id="switch-to-register" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold transition-colors">
+                                            ثبت‌نام کنید
+                                        </a>
+                                    </p>
+                                </div>
+                                
+                                <div class="relative my-6">
+                                    <div class="absolute inset-0 flex items-center">
+                                        <div class="w-full border-t border-gray-300 dark:border-gray-600"></div>
+                                    </div>
+                                    <div class="relative flex justify-center text-sm">
+                                        <span class="px-4 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">یا ورود با</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button type="button" class="flex items-center justify-center p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                        <i class="fab fa-google text-red-500 text-xl"></i>
+                                        <span class="mr-2">گوگل</span>
+                                    </button>
+                                    <button type="button" class="flex items-center justify-center p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                        <i class="fab fa-telegram text-blue-500 text-xl"></i>
+                                        <span class="mr-2">تلگرام</span>
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <!-- فرم ثبت‌نام -->
+                            <form id="register-form" class="space-y-6 hidden">
+                                <div class="text-center mb-6">
+                                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white">ثبت‌نام در فیبودا</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 mt-2">اطلاعات خود را برای ایجاد حساب وارد کنید</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="register-firstname" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                            <i class="fas fa-user ml-2 text-blue-500"></i>
+                                            نام
+                                        </label>
+                                        <input type="text" id="register-firstname" class="form-input w-full p-4 rounded-lg" placeholder="نام خود را وارد کنید" required>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="register-lastname" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                            <i class="fas fa-user ml-2 text-blue-500"></i>
+                                            نام خانوادگی
+                                        </label>
+                                        <input type="text" id="register-lastname" class="form-input w-full p-4 rounded-lg" placeholder="نام خانوادگی خود را وارد کنید" required>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="register-email" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                        <i class="fas fa-envelope ml-2 text-blue-500"></i>
+                                        آدرس ایمیل
+                                    </label>
+                                    <input type="email" id="register-email" class="form-input w-full p-4 rounded-lg" placeholder="example@email.com" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="register-phone" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                        <i class="fas fa-phone ml-2 text-blue-500"></i>
+                                        شماره تلفن
+                                    </label>
+                                    <input type="tel" id="register-phone" class="form-input w-full p-4 rounded-lg" placeholder="09*********" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="register-password" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                        <i class="fas fa-lock ml-2 text-blue-500"></i>
+                                        رمز عبور
+                                    </label>
+                                    <input type="password" id="register-password" class="form-input w-full p-4 rounded-lg" placeholderحداقل ۸ کاراکتر" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="register-confirm-password" class="block text-gray-700 dark:text-gray-300 mb-2 text-sm font-medium">
+                                        <i class="fas fa-lock ml-2 text-blue-500"></i>
+                                        تأیید رمز عبور
+                                    </label>
+                                    <input type="password" id="register-confirm-password" class="form-input w-full p-4 rounded-lg" placeholder="تکرار رمز عبور" required>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="terms" class="w-4 h-4 text-blue-600 rounded" required>
+                                    <label for="terms" class="mr-2 text-gray-600 dark:text-gray-300 text-sm">
+                                        با 
+                                        <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">قوانین و مقررات</a>
+                                        فیبودا موافقم
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn-gradient w-full py-4 rounded-lg text-lg font-semibold relative overflow-hidden group">
+                                    <span class="relative z-10">ایجاد حساب کاربری</span>
+                                    <div class="absolute inset-0 shimmer-bg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    <i class="fas fa-user-plus mr-2 relative z-10"></i>
+                                </button>
+                                
+                                <div class="text-center mt-6">
+                                    <p class="text-gray-600 dark:text-gray-300">
+                                        قبلاً حساب دارید؟
+                                        <a href="#login" id="switch-to-login" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold transition-colors">
+                                            وارد شوید
+                                        </a>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer - همان فوتر اصلی -->
+    <footer class="bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 pt-12 pb-6 px-4 mt-16">
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <!-- Column 1: Logo & Contact -->
+          <div class="space-y-6">
+            <div class="flex items-center space-x-3 space-x-reverse">
+              <img src="https://fiboda.exchange/storage/images/company_logo_18_41_32.png" class="h-12 w-auto" alt="فیبودا ترید" loading="lazy">
+              <span class="text-xl text-white font-bold">فیبودا ترید</span>
+            </div>
+
+            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+              فیبودا ترید یک نوآوری در زمینه سرمایه‌گذاری ربات هوش مصنوعی است که سازندگان و صاحبان ربات‌ها را به هم متصل می‌کند تا خدمات امن و پیشرفته‌ای برای کسب درآمد ارائه دهد.
+            </p>
+
+            <div class="space-y-3 pt-4">
+              <div class="flex items-start">
+                <i class="fas fa-envelope mt-1 ml-3 text-blue-500"></i>
+                <a href="mailto:info@Fiboda.Exchange" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition text-sm">
+                  info@Fiboda.Exchange
+                </a>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-phone mt-1 ml-3 text-blue-500"></i>
+                <span class="text-gray-600 dark:text-gray-400 text-sm">۷۱-۷۷-۶۵۱-۷۱۱۲+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: About -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold border-b text-white border-gray-300 dark:border-gray-700 pb-3">درباره</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="text-white fas fa-chevron-left text-xs ml-2 "></i>درباره ما
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fas fa-chevron-left text-xs ml-2"></i>شرایط و ضوابط
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fas fa-chevron-left text-xs ml-2"></i>حریم خصوصی
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fas fa-chevron-left text-xs ml-2"></i>برنامه معرفی
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Products -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold border-b border-gray-300 text-white dark:border-gray-700 pb-3">محصولات</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fas fa-chevron-left text-xs ml-2"></i>صرافی
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fas fa-chevron-left text-xs ml-2"></i>بلاگ
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fas fa-chevron-left text-xs ml-2"></i>کارمزدها
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Social -->
+          <div class="space-y-6">
+            <h3 class="text-lg font-bold border-b text-white border-gray-300 dark:border-gray-700 pb-3">شبکه‌های اجتماعی</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="https://www.facebook.com" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fab fa-facebook ml-3 text-blue-500"></i>فیسبوک
+                </a>
+              </li>
+              <li>
+                <a href="https://twitter.com" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-blue-400 transition flex items-center text-sm">
+                  <i class="fab fa-twitter ml-3 text-blue-400"></i>توییتر
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-red-600 transition flex items-center text-sm">
+                  <i class="fab fa-youtube ml-3 text-red-500"></i>یوتیوب
+                </a>
+              </li>
+            </ul>
+
+            <div class="pt-4">
+              <h4 class="text-gray-600 dark:text-gray-400 text-sm font-semibold mb-3">ما را دنبال کنید</h4>
+              <div class="flex space-x-3 space-x-reverse">
+                <a href="https://telegram.org/" target="_blank" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-blue-600 transition-colors flex items-center justify-center">
+                  <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-pink-600 transition-colors flex items-center justify-center">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/" target="_blank" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-blue-700 transition-colors flex items-center justify-center">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-300 dark:border-gray-700 my-8"></div>
+
+        <!-- Copyright -->
+        <div class="flex flex-col md:flex-row justify-between items-center pt-6 border-t border-gray-300 dark:border-gray-700">
+          <div class="mb-4 md:mb-0">
+            <p class="text-gray-500 dark:text-gray-500 text-sm">© ۲۰۲۴ فیبودا ترید. تمامی حقوق محفوظ است.</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="#" class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm">حریم خصوصی</a>
+            <span class="text-gray-400">•</span>
+            <a href="#" class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm">شرایط استفاده</a>
+            <span class="text-gray-400">•</span>
+            <a href="https://fiboda.exchange/cookies" class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm">کوکی‌ها</a>
+            <span class="text-gray-400">•</span>
+            <a href="#" class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm">نقشه سایت</a>
+          </div>
+
+          <!-- Back to Top -->
+          <button id="backToTop" class="mt-4 md:mt-0 w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-blue-600 transition-colors flex items-center justify-center">
+            <i class="fas fa-arrow-up"></i>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+   
+     <script src="js/tailwind.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+ <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فیبودا ترید - پلتفرم معاملات فارکس</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- TradingView Widget -->
+    <script
+      type="text/javascript"
+      src="https://s3.tradingview.com/tv.js"
+    ></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="font-vazir min-h-screen overflow-x-hidden">
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="loader"></div>
+    </div>
+
+    <!-- Overlay برای سایدبار -->
+  <div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 z-40 bg-black/50 opacity-0 invisible transition-all duration-300"></div>
+
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+  <div class="container mx-auto px-2 sm:px-3 md:px-4">
+    <div class="flex justify-between items-center h-14 md:h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a href="https://fiboda.exchange" class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+          <img src="https://fiboda.exchange/storage/images/company_logo_18_41_32.png" 
+               class="h-8 md:h-10 w-auto" 
+               alt="فیبودا ترید" 
+               loading="eager">
+          <span class="text-lg md:text-xl font-bold text-gray-900 dark:text-white hidden xs:inline">فیبودا</span>
+        </a>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex flex-1 justify-center mr-4 md:mr-8">
+        <div class="flex space-x-0 md:space-x-1">
+          <a href="https://fiboda.exchange" class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+            <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+              <i class="fas fa-home text-blue-500 dark:text-blue-400 text-sm md:text-base"></i>
+              <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base" data-i18n="nav.home">صفحه اصلی</span>
+            </div>
+            <div class="absolute bottom-0 right-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a href="copy-trading.html" class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+            <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+              <i class="fas fa-users text-green-500 dark:text-green-400 text-sm md:text-base"></i>
+              <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base" data-i18n="nav.copytrade">کپی ترید</span>
+            </div>
+            <div class="absolute bottom-0 right-0 w-0 h-0.5 bg-green-500 group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a href="trade.html" class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+            <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+              <i class="fas fa-exchange-alt text-yellow-500 dark:text-yellow-400 text-sm md:text-base"></i>
+              <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base" data-i18n="nav.exchange">صرافی</span>
+            </div>
+            <div class="absolute bottom-0 right-0 w-0 h-0.5 bg-yellow-500 group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <div class="relative group">
+            <button class="nav-item group relative px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all duration-300">
+              <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+                <i class="fas fa-headset text-pink-500 dark:text-pink-400 text-sm md:text-base"></i>
+                <span class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base" data-i18n="nav.support">پشتیبانی</span>
+                <i class="fas fa-chevron-down text-xs text-gray-500 dark:text-gray-400"></i>
+              </div>
+            </button>
+            <div class="absolute right-0 mt-2 w-40 md:w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10">
+              <a href="https://telegram.org/" target="_blank" class="flex items-center px-3 md:px-4 py-2 md:py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm md:text-base">
+                <i class="fab fa-telegram ml-2 md:ml-3 text-blue-500"></i>
+                <span data-i18n="nav.telegram">تلگرام</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="flex items-center space-x-2 md:space-x-3 lg:space-x-4 space-x-reverse">
+        <!-- Language Selector -->
+        <div class="relative group">
+          <button id="language-toggle" class="nav-item group relative px-2 md:px-3 py-1 md:py-2 rounded-lg transition-all duration-300">
+            <div class="flex items-center space-x-1 md:space-x-2 space-x-reverse">
+              <i class="fas fa-globe text-purple-500 dark:text-purple-400 text-sm md:text-base"></i>
+              <span id="current-language" class="font-medium text-gray-700 dark:text-gray-300 text-sm md:text-base hidden sm:inline">
+                فارسی
+              </span>
+              <i class="fas fa-chevron-down text-xs text-gray-500 dark:text-gray-400"></i>
+            </div>
+          </button>
+          <div id="language-dropdown" class="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-20">
+            <button data-lang="fa" class="lang-option w-full text-right flex items-center px-3 md:px-4 py-2 md:py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm md:text-base">
+              <span class="ml-2">🇮🇷</span>
+              <span>فارسی</span>
+            </button>
+            <button data-lang="en" class="lang-option w-full text-right flex items-center px-3 md:px-4 py-2 md:py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm md:text-base">
+              <span class="ml-2">🇺🇸</span>
+              <span>English</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="theme-toggle p-1 md:p-2">
+          <i id="theme-icon" class="fas fa-moon text-gray-700 dark:text-yellow-400 text-base md:text-lg"></i>
+        </button>
+
+        <!-- Desktop Buttons -->
+        <div class="hidden lg:flex items-center space-x-2 md:space-x-3 space-x-reverse">
+          <a href="https://fiboda.exchange/login" class="px-3 md:px-4 py-1 md:py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm md:text-base" data-i18n="nav.login">
+            ورود
+          </a>
+          <a href="https://fiboda.exchange/register" class="btn-gradient px-4 md:px-6 py-1 md:py-2 rounded-lg font-medium text-sm md:text-base" data-i18n="nav.register">
+            ثبت‌نام
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" class="lg:hidden p-1 md:p-2">
+          <div class="hamburger w-6 h-5 md:w-7 md:h-6">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Sidebar -->
+<div id="mobile-sidebar" class="mobile-sidebar fixed top-0 right-0 h-full w-full sm:w-80 bg-white dark:bg-gray-900 shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto">
+  <div class="p-4 md:p-6">
+    <!-- Sidebar Header -->
+    <div class="flex items-center justify-between mb-6 md:mb-8">
+      <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+        <img src="index.html" 
+             class="h-8 md:h-10 w-auto" 
+             alt="فیبودا ترید">
+        <span class="text-lg md:text-xl font-bold" data-i18n="nav.brand">فیبودا</span>
+      </div>
+      <button id="close-sidebar" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 p-1 md:p-2">
+        <i class="fas fa-times text-xl md:text-2xl"></i>
+      </button>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="space-y-1 md:space-y-2">
+      <a href="index.html" class="flex items-center space-x-2 md:space-x-3 space-x-reverse p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+        <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-home text-blue-600 dark:text-blue-400 text-sm md:text-base"></i>
+        </div>
+        <span class="flex-1 text-sm md:text-base" data-i18n="nav.home">صفحه اصلی</span>
+      </a>
+
+      <a href="copy-trading.html" class="flex items-center space-x-2 md:space-x-3 space-x-reverse p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+        <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-users text-green-600 dark:text-green-400 text-sm md:text-base"></i>
+        </div>
+        <span class="flex-1 text-sm md:text-base" data-i18n="nav.copytrade">کپی ترید</span>
+      </a>
+
+      <a href="trade.html" class="flex items-center space-x-2 md:space-x-3 space-x-reverse p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+        <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-exchange-alt text-yellow-600 dark:text-yellow-400 text-sm md:text-base"></i>
+        </div>
+        <span class="flex-1 text-sm md:text-base" data-i18n="nav.exchange">صرافی</span>
+      </a>
+
+      <!-- Support Menu -->
+      <div class="mb-1 md:mb-2">
+        <button id="mobile-support-toggle" class="w-full flex items-center justify-between p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+          <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-headset text-pink-600 dark:text-pink-400 text-sm md:text-base"></i>
+            </div>
+            <span class="text-sm md:text-base" data-i18n="nav.support">پشتیبانی</span>
+          </div>
+          <i id="mobile-support-icon" class="fas fa-chevron-down transition-transform duration-300 text-sm md:text-base"></i>
+        </button>
+        <div id="mobile-support-menu" class="pr-10 md:pr-12 mt-1 overflow-hidden max-h-0 transition-all duration-300">
+          <a href="https://telegram.org/" target="_blank" class="flex items-center py-2 md:py-3 px-3 md:px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm md:text-base">
+            <i class="fab fa-telegram ml-2 md:ml-3 text-blue-500"></i>
+            <span data-i18n="nav.telegram">تلگرام</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Language Selector in Mobile -->
+      <div class="mb-1 md:mb-2">
+        <button id="mobile-language-toggle" class="w-full flex items-center justify-between p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+          <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-globe text-purple-600 dark:text-purple-400 text-sm md:text-base"></i>
+            </div>
+            <span class="text-sm md:text-base" data-i18n="nav.language">زبان</span>
+          </div>
+          <i id="mobile-language-icon" class="fas fa-chevron-down transition-transform duration-300 text-sm md:text-base"></i>
+        </button>
+        <div id="mobile-language-menu" class="pr-10 md:pr-12 mt-1 overflow-hidden max-h-0 transition-all duration-300">
+          <button data-lang="fa" class="mobile-lang-option w-full text-right flex items-center py-2 md:py-3 px-3 md:px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm md:text-base">
+            <span class="ml-2">🇮🇷</span>
+            <span>فارسی</span>
+          </button>
+          <button data-lang="en" class="mobile-lang-option w-full text-right flex items-center py-2 md:py-3 px-3 md:px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm md:text-base">
+            <span class="ml-2">🇺🇸</span>
+            <span>English</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Divider -->
+    <div class="my-4 md:my-6 border-t border-gray-200 dark:border-gray-700"></div>
+
+    <!-- Theme Toggle in Mobile -->
+    <button id="mobile-theme-toggle" class="w-full flex items-center justify-between p-2 md:p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors mb-2 md:mb-3">
+      <div class="flex items-center space-x-2 md:space-x-3 space-x-reverse">
+        <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0">
+          <i id="mobile-theme-icon" class="fas fa-moon text-gray-700 dark:text-yellow-400 text-sm md:text-base"></i>
+        </div>
+        <span class="text-sm md:text-base" data-i18n="nav.theme">تغییر تم</span>
+      </div>
+    </button>
+
+    <!-- Auth Buttons -->
+    <div class="space-y-2 md:space-y-3">
+      <a href="login.html" class="w-full py-2 md:py-3 text-center border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors block text-sm md:text-base" data-i18n="nav.login">
+        ورود به حساب
+      </a>
+      <a href="login.html" class="w-full py-2 md:py-3 text-center btn-gradient rounded-lg font-medium block text-sm md:text-base" data-i18n="nav.register">
+        ثبت‌نام جدید
+      </a>
+    </div>
+  </div>
+</div>
+    <!-- Main Content -->
+    <main class="min-h-screen">
+      <!-- Hero Section -->
+      <section
+        class="py-12 md:py-20 px-4 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="text-center">
+            <h1
+              class="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+            >
+              سرمایه‌گذاری را
+              <span class="text-gradient">آسان</span>
+              کنید
+            </h1>
+
+            <p
+              class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed"
+            >
+              به شفاف‌ترین شبکه معاملات اجتماعی بپیوندید! به راحتی از برترین
+              تریدرها از بروکرهای مختلف کپی کنید و به اهداف سرمایه‌گذاری خود
+              برسید!
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+              <a
+                href="https://fiboda.exchange/register"
+                class="btn-gradient px-8 py-4 rounded-xl text-lg font-semibold"
+              >
+                شروع رایگان
+                <i class="fas fa-rocket mr-2"></i>
+              </a>
+             
+            </div>
+
+            <div class="relative max-w-4xl mx-auto mt-12">
+              <img
+                src="https://fiboda.exchange/images/copytrading-animated.svg"
+                alt="ربات معاملاتی هوش مصنوعی"
+                class="w-full h-auto max-h-64 md:max-h-96 object-contain animate-float"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="py-12 px-4">
+        <div class="container mx-auto max-w-6xl">
+         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+  <div class="card-hover rounded-2xl p-6 text-center">
+    <div class="text-3xl md:text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2" data-i18n="stat.traders">۵۰۰۰+</div>
+    <span class="text-gray-600 dark:text-gray-400" data-i18n="stat.active">تریدر فعال</span>
+  </div>
+
+  <div class="card-hover rounded-2xl p-6 text-center" style="transform: translateY(-10px) scale(1.02);">
+    <div class="text-3xl md:text-4xl font-bold text-green-600 dark:text-green-400 mb-2" data-i18n="stat.satisfaction">۹۸٪</div>
+    <span class="text-gray-600 dark:text-gray-400" data-i18n="stat.users">رضایت کاربران</span>
+  </div>
+
+  <div class="card-hover rounded-2xl p-6 text-center" style="transform: translateY(0px) scale(1);">
+    <div class="text-3xl md:text-4xl font-bold text-yellow-600 dark:text-yellow-400 mb-2" data-i18n="stat.support">۲۴/۷</div>
+    <span class="text-gray-600 dark:text-gray-400" data-i18n="stat.supportText">پشتیبانی</span>
+  </div>
+
+  <div class="card-hover rounded-2xl p-6 text-center" style="transform: translateY(0px) scale(1);">
+    <div class="text-3xl md:text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2" data-i18n="stat.pairs">۵۰+</div>
+    <span class="text-gray-600 dark:text-gray-400" data-i18n="stat.pairsText">جفت ارز</span>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <!-- Section 1: Trading is Hard -->
+      <section class="py-12 md:py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+          <div class="flex flex-col lg:flex-row-reverse items-center gap-8">
+            <div class="lg:w-1/2">
+              <img
+                src="https://fiboda.exchange/images/currencypairesnew.svg"
+                alt="جفت ارزهای معاملاتی"
+                class="w-full max-w-lg mx-auto"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="lg:w-1/2">
+              <h2 class="text-2xl md:text-4xl font-bold mb-6">
+                حقیقت این است که...
+                <span class="text-blue-600 dark:text-blue-400"
+                  >ترید کردن آسان نیست</span
+                >
+              </h2>
+
+              <ul class="space-y-6 mb-8">
+                <li class="flex items-start">
+                  <i class="fas fa-clock text-orange-500 text-xl ml-4 mt-1"></i>
+                  <div>
+                    <h3 class="text-lg font-semibold mb-1">
+                      مطالعه بازار زمان‌بر است
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                      تحلیل بازار و دنبال کردن اخبار نیازمند صرف وقت و انرژی
+                      زیادی است.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="flex items-start">
+                  <i class="fas fa-cogs text-orange-500 text-xl ml-4 mt-1"></i>
+                  <div>
+                    <h3 class="text-lg font-semibold mb-1">
+                      ساخت استراتژی معاملاتی دشوار است
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                      ایجاد یک استراتژی سودآور و به‌روز نگه داشتن آن به مهارت و
+                      تجربه زیادی نیاز دارد.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+
+              <div
+                class="bg-yellow-50 dark:bg-yellow-900/20 border-r-4 border-yellow-500 p-4 mb-8"
+              >
+                <div class="flex">
+                  <i
+                    class="fas fa-exclamation-triangle text-yellow-600 text-xl ml-3 mt-1"
+                  ></i>
+                  <div class="mr-3">
+                    <p class="text-gray-800 dark:text-gray-300">
+                      به همین دلیل تنها
+                      <span class="font-bold text-red-600 dark:text-red-400"
+                        >۱۱-۲۶٪ از معامله‌گران دستی</span
+                      >
+                      در نهایت سود می‌کنند.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="https://fiboda.exchange/markets"
+                class="btn-gradient px-6 py-3 rounded-lg font-medium inline-flex items-center"
+              >
+                مشاهده بازار
+                <i class="fas fa-arrow-left mr-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Beat the Odds -->
+      <section
+        class="py-12 md:py-20 px-4 bg-gradient-to-l from-blue-50 to-gray-50 dark:from-gray-800 dark:to-gray-900"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="flex flex-col lg:flex-row items-center gap-8">
+            <div class="lg:w-1/2">
+              <h2 class="text-2xl md:text-4xl font-bold mb-6">
+                شانس را با
+                <span class="text-blue-600 dark:text-blue-400"
+                  >ربات هوش مصنوعی</span
+                >
+                شکست دهید
+              </h2>
+
+              <div
+                class="bg-blue-50 dark:bg-blue-900/20 border-r-4 border-blue-500 p-4 mb-6"
+              >
+                <div class="flex">
+                  <i
+                    class="fas fa-chart-line text-blue-600 text-xl ml-3 mt-1"
+                  ></i>
+                  <div class="mr-3">
+                    <p class="text-gray-800 dark:text-gray-300">
+                      آیا می‌دانستید که
+                      <span class="font-bold text-green-600 dark:text-green-400"
+                        >۷۳٪ از سرمایه‌گذاران ما</span
+                      >
+                      هنگام کپی کردن صحیح از برترین ربات‌های هوش مصنوعی سود
+                      می‌کنند؟
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-8">
+                <a
+                  href="#"
+                  class="text-blue-600 dark:text-blue-400 font-semibold hover:text-blue-800 dark:hover:text-blue-300 transition inline-flex items-center"
+                >
+                  بررسی آمار فیبودا ترید
+                  <i class="fas fa-arrow-left mr-2"></i>
+                </a>
+              </div>
+
+              <a
+                href="https://fiboda.exchange/profile"
+                class="btn-gradient px-6 py-3 rounded-lg font-medium inline-flex items-center"
+              >
+                رفتن به داشبورد
+                <i class="fas fa-arrow-left mr-2"></i>
+              </a>
+            </div>
+
+            <div class="lg:w-1/2">
+              <img
+                src="https://fiboda.exchange/images/metals-updated.svg"
+                alt="ربات معاملاتی هوش مصنوعی"
+                class="w-full max-w-lg mx-auto"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: How it Works -->
+      <section class="py-12 md:py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+          <div class="flex flex-col lg:flex-row-reverse items-center gap-8">
+            <div class="lg:w-1/2">
+              <img
+                src="https://fiboda.exchange/images/image-home.svg"
+                alt="نحوه کار فیبودا ترید"
+                class="w-full max-w-lg mx-auto"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="lg:w-1/2">
+              <h2 class="text-2xl md:text-4xl font-bold mb-8">
+                چگونه کار می‌کند
+              </h2>
+
+              <ul class="space-y-8 mb-8">
+                <li class="flex items-start">
+                  <div class="flex-shrink-0 ml-4">
+                    <div
+                      class="w-10 h-10 flex items-center justify-center bg-blue-500 text-white rounded-full font-bold"
+                    >
+                      ۱
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-semibold mb-2">
+                      رهبران به فیبودا ترید می‌پیوندند
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                      حساب خود را متصل کرده و استراتژی معاملاتی خود را به اشتراک
+                      می‌گذارند.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="flex items-start">
+                  <div class="flex-shrink-0 ml-4">
+                    <div
+                      class="w-10 h-10 flex items-center justify-center bg-green-500 text-white rounded-full font-bold"
+                    >
+                      ۲
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-semibold mb-2">
+                      فیبودا ترید رهبران را رتبه‌بندی می‌کند
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                      بر اساس عملکرد، پایداری، رفتار و چشم‌انداز آینده رهبران را
+                      رتبه‌بندی می‌کند.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="flex items-start">
+                  <div class="flex-shrink-0 ml-4">
+                    <div
+                      class="w-10 h-10 flex items-center justify-center bg-purple-500 text-white rounded-full font-bold"
+                    >
+                      ۳
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-semibold mb-2">
+                      سرمایه‌گذاران رهبران را انتخاب می‌کنند
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                      بر اساس سرمایه، اشتهای ریسک و چشم‌انداز خود، رهبران مورد
+                      نظر را انتخاب می‌کنند.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+
+              <a
+                href="https://fiboda.exchange/register"
+                class="btn-gradient px-6 py-3 rounded-lg font-medium inline-flex items-center"
+              >
+                ایجاد حساب کاربری
+                <i class="fas fa-user-plus mr-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Trading Instruments & Traders -->
+      <section
+        class="py-12 md:py-20 px-4 bg-gradient-to-r from-gray-50 to-blue-50 dark:from-gray-800 dark:to-gray-900"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3">
+              <h2 class="text-2xl md:text-3xl font-bold mb-6">
+                تنوع گسترده<br />ابزارهای معاملاتی
+              </h2>
+
+              <p class="text-gray-700 dark:text-gray-300 mb-6">
+                چه با ربات هوش مصنوعی معامله کنید و چه به صورت دستی، ما از
+                معاملات جفت ارزها و همچنین معاملات رمزارزها پشتیبانی می‌کنیم.
+                اگر یک سرمایه‌گذار پیشرفته هستید و ترجیح می‌دهید به صورت دستی
+                معامله کنید، همیشه می‌توانید تنظیمات خود را سفارشی کنید یا با
+                انواع ابزارهای پیشرفته معامله کنید.
+              </p>
+
+              <a
+                href="https://fiboda.exchange/profile"
+                class="btn-gradient px-6 py-3 rounded-lg font-medium inline-flex items-center"
+              >
+                رفتن به داشبورد
+                <i class="fas fa-arrow-left mr-2"></i>
+              </a>
+            </div>
+
+            <div class="lg:w-2/3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Trader Cards -->
+                <div class="card-hover rounded-2xl overflow-hidden">
+                  <div
+                    class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center"
+                  >
+                    <span
+                      class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-xs font-semibold rounded-full"
+                      >ریسک ۱</span
+                    >
+                    <div>
+                      <a
+                        href="https://fiboda.exchange/copytrades/4ad872c2-e39b-4b4a-969f-5b8a57edc407?gain=0&amp;active_days=1&amp;followers=1&amp;total_volume=102.25&amp;risk=1"
+                      >
+                        <img
+                          src="https://fiboda.exchange/storage/images/users/user_avatar_4ad872c2-e39b-4b4a-969f-5b8a57edc407.png?v=1767189756"
+                          class="w-12 h-12 rounded-full border-2 border-white dark:border-gray-800 shadow"
+                          alt="AutoProfit"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                  <div class="p-4 text-center">
+                    <a
+                      href="https://fiboda.exchange/copytrades/4ad872c2-e39b-4b4a-969f-5b8a57edc407?gain=0&amp;active_days=1&amp;followers=1&amp;total_volume=102.25&amp;risk=1"
+                      class="block"
+                    >
+                      <h3 class="text-lg font-bold mb-2">AutoProfit</h3>
+                    </a>
+                    <div class="flex justify-center items-center mb-4">
+                      <div
+                        class="text-sm text-gray-500 dark:text-gray-400 ml-2"
+                      >
+                        followers:
+                      </div>
+                      <div class="text-sm font-semibold">۱</div>
+                    </div>
+                    <div
+                      class="text-2xl font-bold text-green-600 dark:text-green-400 mb-4"
+                    >
+                     84.97%
+                    </div>
+                    <div
+                      class="h-24 bg-gradient-to-r from-green-100 to-green-200 dark:from-green-900/20 dark:to-green-800/20 rounded-lg flex items-center justify-center"
+                    >
+                      <span class="text-gray-700 dark:text-gray-300 text-sm"
+                        >نمودار عملکرد</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Add more trader cards as needed -->
+                <div class="card-hover rounded-2xl overflow-hidden">
+                  <div
+                    class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center"
+                  >
+                    <span
+                      class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-xs font-semibold rounded-full"
+                      >ریسک ۱</span
+                    >
+                    <div>
+                      <a
+                        href="https://fiboda.exchange/copytrades/aac54616-6229-4ae1-9669-a2b6ca1be951?gain=0&amp;active_days=1&amp;followers=1&amp;total_volume=149.51&amp;risk=1"
+                      >
+                        <img
+                          src="https://fiboda.exchange/storage/images/users/user_avatar_aac54616-6229-4ae1-9669-a2b6ca1be951.png?v=1767189756"
+                          class="w-12 h-12 rounded-full border-2 border-white dark:border-gray-800 shadow"
+                          alt="Auto Bull"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                  <div class="p-4 text-center">
+                    <a
+                      href="https://fiboda.exchange/copytrades/aac54616-6229-4ae1-9669-a2b6ca1be951?gain=0&amp;active_days=1&amp;followers=1&amp;total_volume=149.51&amp;risk=1"
+                      class="block"
+                    >
+                      <h3 class="text-lg font-bold mb-2">Auto Bull</h3>
+                    </a>
+                    <div class="flex justify-center items-center mb-4">
+                      <div
+                        class="text-sm text-gray-500 dark:text-gray-400 ml-2"
+                      >
+                        followers:
+                      </div>
+                      <div class="text-sm font-semibold">۱</div>
+                    </div>
+                    <div
+                      class="text-2xl font-bold text-green-600 dark:text-green-400 mb-4"
+                    >
+                      64.84%
+                    </div>
+                    <div
+                      class="h-24 bg-gradient-to-r from-green-100 to-green-200 dark:from-green-900/20 dark:to-green-800/20 rounded-lg flex items-center justify-center"
+                    >
+                      <span class="text-gray-700 dark:text-gray-300 text-sm"
+                        >نمودار عملکرد</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-hover rounded-2xl overflow-hidden">
+                  <div
+                    class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center"
+                  >
+                    <span
+                      class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-xs font-semibold rounded-full"
+                      >ریسک ۱</span
+                    >
+                    <div>
+                      <a
+                        href="https://fiboda.exchange/copytrades/ee14d163-1f7c-42b3-8727-ea25c5f35c27?gain=0&amp;active_days=1&amp;followers=0&amp;total_volume=300.98&amp;risk=1"
+                      >
+                        <img
+                          src="https://fiboda.exchange/storage/images/users/user_avatar_ee14d163-1f7c-42b3-8727-ea25c5f35c27.png?v=1767189756"
+                          class="w-12 h-12 rounded-full border-2 border-white dark:border-gray-800 shadow"
+                          alt="LucaBot AI"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                  <div class="p-4 text-center">
+                    <a
+                      href="https://fiboda.exchange/copytrades/ee14d163-1f7c-42b3-8727-ea25c5f35c27?gain=0&amp;active_days=1&amp;followers=0&amp;total_volume=300.98&amp;risk=1"
+                      class="block"
+                    >
+                      <h3 class="text-lg font-bold mb-2">LucaBot AI</h3>
+                    </a>
+                    <div class="flex justify-center items-center mb-4">
+                      <div
+                        class="text-sm text-gray-500 dark:text-gray-400 ml-2"
+                      >
+                        followers:
+                      </div>
+                      <div class="text-sm font-semibold">۰</div>
+                    </div>
+                    <div
+                      class="text-2xl font-bold text-green-600 dark:text-green-400 mb-4"
+                    >
+                      57.25%
+                    </div>
+                    <div
+                      class="h-24 bg-gradient-to-r from-green-100 to-green-200 dark:from-green-900/20 dark:to-green-800/20 rounded-lg flex items-center justify-center"
+                    >
+                      <span class="text-gray-700 dark:text-gray-300 text-sm"
+                        >نمودار عملکرد</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- View More Button -->
+                <div
+                  class="card-hover rounded-2xl p-8 flex flex-col items-center justify-center"
+                >
+                  <div class="text-4xl text-blue-500 mb-4">
+                    <i class="fas fa-chart-line"></i>
+                  </div>
+                  <h3 class="text-xl font-bold mb-2">تریدرهای بیشتر</h3>
+                  <p class="text-gray-600 dark:text-gray-400 text-center mb-6">
+                    بیش از ۱۵ ربات و تریدر حرفه‌ای برای انتخاب
+                  </p>
+                  <a
+                    href="https://fiboda.exchange/copytrades"
+                    class="btn-gradient px-6 py-3 rounded-lg font-medium inline-flex items-center"
+                  >
+                    مشاهده همه
+                    <i class="fas fa-arrow-left mr-2"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 pt-12 pb-6 px-4 mt-16"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12"
+          >
+            <!-- Column 1: Logo & Contact -->
+            <div class="space-y-6">
+              <div class="flex items-center space-x-3 space-x-reverse">
+                <img
+                  src="https://fiboda.exchange/storage/images/company_logo_18_41_32.png"
+                  class="h-12 w-auto"
+                  alt="فیبودا ترید"
+                  loading="lazy"
+                />
+                <span class="text-xl font-bold">فیبودا ترید</span>
+              </div>
+
+              <p
+                class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed"
+              >
+                فیبودا ترید یک نوآوری در زمینه سرمایه‌گذاری ربات هوش مصنوعی است
+                که سازندگان و صاحبان ربات‌ها را به هم متصل می‌کند تا خدمات امن و
+                پیشرفته‌ای برای کسب درآمد ارائه دهد.
+              </p>
+
+              <div class="space-y-3 pt-4">
+                <div class="flex items-start">
+                  <i class="fas fa-envelope mt-1 ml-3 text-blue-500"></i>
+                  <a
+                    href="mailto:info@Fiboda.Exchange"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition text-sm"
+                  >
+                    info@Fiboda.Exchange
+                  </a>
+                </div>
+                <div class="flex items-start">
+                  <i class="fas fa-phone mt-1 ml-3 text-blue-500"></i>
+                  <span class="text-gray-600 dark:text-gray-400 text-sm"
+                    >۷۱-۷۷-۶۵۱-۷۱۱۲+</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: About -->
+            <div class="space-y-6">
+              <h3
+                class="text-lg font-bold border-b border-gray-300 dark:border-gray-700 pb-3"
+              >
+                درباره
+              </h3>
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="https://fiboda.exchange/about-us"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fas fa-chevron-left text-xs ml-2"></i>
+                    درباره ما
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://fiboda.exchange/terms-and-conditions"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fas fa-chevron-left text-xs ml-2"></i>
+                    شرایط و ضوابط
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://fiboda.exchange/privacy-policy"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fas fa-chevron-left text-xs ml-2"></i>
+                    حریم خصوصی
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://fiboda.exchange/referral-programs"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fas fa-chevron-left text-xs ml-2"></i>
+                    برنامه معرفی
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Column 3: Products -->
+            <div class="space-y-6">
+              <h3
+                class="text-lg font-bold border-b border-gray-300 dark:border-gray-700 pb-3"
+              >
+                محصولات
+              </h3>
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="trade.html"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fas fa-chevron-left text-xs ml-2"></i>
+                    صرافی
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://fiboda.exchange/blog"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fas fa-chevron-left text-xs ml-2"></i>
+                    بلاگ
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fas fa-chevron-left text-xs ml-2"></i>
+                    کارمزدها
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Column 4: Social -->
+            <div class="space-y-6">
+              <h3
+                class="text-lg font-bold border-b border-gray-300 dark:border-gray-700 pb-3"
+              >
+                شبکه‌های اجتماعی
+              </h3>
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="https://www.facebook.com"
+                    target="_blank"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fab fa-facebook ml-3 text-blue-500"></i>
+                    فیسبوک
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://twitter.com"
+                    target="_blank"
+                    class="text-gray-600 dark:text-gray-400 hover:text-blue-400 transition flex items-center text-sm"
+                  >
+                    <i class="fab fa-twitter ml-3 text-blue-400"></i>
+                    توییتر
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.youtube.com/"
+                    target="_blank"
+                    class="text-gray-600 dark:text-gray-400 hover:text-red-600 transition flex items-center text-sm"
+                  >
+                    <i class="fab fa-youtube ml-3 text-red-500"></i>
+                    یوتیوب
+                  </a>
+                </li>
+              </ul>
+
+              <div class="pt-4">
+                <h4
+                  class="text-gray-600 dark:text-gray-400 text-sm font-semibold mb-3"
+                >
+                  ما را دنبال کنید
+                </h4>
+                <div class="flex space-x-3 space-x-reverse">
+                  <a
+                    href="https://telegram.org/"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-blue-600 transition-colors flex items-center justify-center"
+                  >
+                    <i class="fab fa-telegram"></i>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-pink-600 transition-colors flex items-center justify-center"
+                  >
+                    <i class="fab fa-instagram"></i>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-blue-700 transition-colors flex items-center justify-center"
+                  >
+                    <i class="fab fa-linkedin"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-300 dark:border-gray-700 my-8"></div>
+
+          <!-- Copyright -->
+          <div
+            class="flex flex-col md:flex-row justify-between items-center pt-6 border-t border-gray-300 dark:border-gray-700"
+          >
+            <div class="mb-4 md:mb-0">
+              <p class="text-gray-500 dark:text-gray-500 text-sm">
+                © ۲۰۲۴ فیبودا ترید. تمامی حقوق محفوظ است.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+              <a
+                href="https://fiboda.exchange/privacy-policy"
+                class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm"
+              >
+                حریم خصوصی
+              </a>
+              <span class="text-gray-400">•</span>
+              <a
+                href="https://fiboda.exchange/terms-and-conditions"
+                class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm"
+              >
+                شرایط استفاده
+              </a>
+              <span class="text-gray-400">•</span>
+              <a
+                href="https://fiboda.exchange/cookies"
+                class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm"
+              >
+                کوکی‌ها
+              </a>
+              <span class="text-gray-400">•</span>
+              <a
+                href="https://fiboda.exchange/sitemap"
+                class="text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition text-sm"
+              >
+                نقشه سایت
+              </a>
+            </div>
+
+            <!-- Back to Top -->
+            <button
+              id="backToTop"
+              class="mt-4 md:mt-0 w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-blue-600 transition-colors flex items-center justify-center"
+            >
+              <i class="fas fa-arrow-up"></i>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <script src="js/tailwind.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/change-language.js"></script>
+  </body>
+</html>

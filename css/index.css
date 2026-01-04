@@ -1,0 +1,230 @@
+ * {
+     font-family: 'Vazirmatn', sans-serif;
+     -webkit-tap-highlight-color: transparent;
+ }
+
+ /* تم تاریک و روشن */
+ :root {
+     --bg-primary: #ffffff;
+     --bg-secondary: #f8fafc;
+     --bg-card: #ffffff;
+     --text-primary: #1e293b;
+     --text-secondary: #64748b;
+     --border-color: #e2e8f0;
+     --shadow-color: rgba(0, 0, 0, 0.1);
+ }
+
+ .dark {
+     --bg-primary: #0f172a;
+     --bg-secondary: #1e293b;
+     --bg-card: #1e293b;
+     --text-primary: #f1f5f9;
+     --text-secondary: #cbd5e1;
+     --border-color: #334155;
+     --shadow-color: rgba(0, 0, 0, 0.3);
+ }
+
+ body {
+     background-color: var(--bg-primary);
+     color: var(--text-primary);
+     transition: background-color 0.3s ease, color 0.3s ease;
+ }
+
+ /* Preloader */
+ #preloader {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     z-index: 9999;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     transition: opacity 0.5s ease, visibility 0.5s ease;
+ }
+
+ .loader {
+     width: 70px;
+     height: 70px;
+     border: 3px solid rgba(255, 255, 255, 0.3);
+     border-radius: 50%;
+     border-top-color: white;
+     animation: spin 1s ease-in-out infinite;
+ }
+
+ @keyframes spin {
+     to {
+         transform: rotate(360deg);
+     }
+ }
+
+ /* سایدبار موبایل */
+ .mobile-sidebar {
+     position: fixed;
+     top: 0;
+     right: 0;
+     width: 85%;
+     max-width: 320px;
+     height: 100vh;
+     background: var(--bg-card);
+     z-index: 1000;
+     box-shadow: -5px 0 25px var(--shadow-color);
+     overflow-y: auto;
+     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+     border-right: 1px solid var(--border-color);
+ }
+
+ .sidebar-overlay {
+     position: fixed;
+     top: 0;
+     right: 0;
+     width: 100%;
+     height: 100%;
+     background: rgba(0, 0, 0, 0.5);
+     z-index: 999;
+     opacity: 0;
+     visibility: hidden;
+     transition: opacity 0.3s ease, visibility 0.3s ease;
+ }
+
+ .sidebar-overlay.active {
+     opacity: 1;
+     visibility: visible;
+ }
+
+ /* هامبورگر منو */
+ .hamburger {
+     width: 30px;
+     height: 20px;
+     position: relative;
+     cursor: pointer;
+ }
+
+ .hamburger span {
+     display: block;
+     position: absolute;
+     height: 3px;
+     width: 100%;
+     background: var(--text-primary);
+     border-radius: 3px;
+     opacity: 1;
+     right: 0;
+     transform: rotate(0deg);
+     transition: .25s ease-in-out;
+ }
+
+ .hamburger span:nth-child(1) {
+     top: 0px;
+ }
+
+ .hamburger span:nth-child(2) {
+     top: 8px;
+     width: 80%;
+ }
+
+ .hamburger span:nth-child(3) {
+     top: 16px;
+     width: 60%;
+ }
+
+ .hamburger.active span:nth-child(1) {
+     top: 8px;
+     transform: rotate(135deg);
+ }
+
+ .hamburger.active span:nth-child(2) {
+     opacity: 0;
+     right: -30px;
+ }
+
+ .hamburger.active span:nth-child(3) {
+     top: 8px;
+     width: 100%;
+     transform: rotate(-135deg);
+ }
+
+ /* دکمه‌ها */
+ .btn-gradient {
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     color: white;
+     position: relative;
+     overflow: hidden;
+     transition: all 0.3s ease;
+     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+ }
+
+ .btn-gradient:hover {
+     transform: translateY(-3px);
+     box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+ }
+
+ /* کارت‌ها */
+ .card-hover {
+     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+     border: 1px solid var(--border-color);
+     background: var(--bg-card);
+ }
+
+ .card-hover:hover {
+     transform: translateY(-10px) scale(1.02);
+     box-shadow: 0 20px 40px var(--shadow-color);
+     border-color: rgba(59, 130, 246, 0.3);
+ }
+
+ /* دکمه تغییر تم */
+ .theme-toggle {
+     width: 50px;
+     height: 50px;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     background: var(--bg-card);
+     border: 1px solid var(--border-color);
+     cursor: pointer;
+     transition: all 0.3s ease;
+ }
+
+ .theme-toggle:hover {
+     transform: rotate(30deg);
+     box-shadow: 0 5px 15px var(--shadow-color);
+ }
+
+ /* اسکرول بار */
+ .custom-scrollbar::-webkit-scrollbar {
+     width: 6px;
+ }
+
+ .custom-scrollbar::-webkit-scrollbar-track {
+     background: var(--bg-secondary);
+     border-radius: 10px;
+ }
+
+ .custom-scrollbar::-webkit-scrollbar-thumb {
+     background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+     border-radius: 10px;
+ }
+
+ /* ریسپانسیو */
+ @media (max-width: 768px) {
+     .mobile-sidebar {
+         width: 85%;
+     }
+ }
+
+ @media (max-width: 480px) {
+     .mobile-sidebar {
+         width: 90%;
+     }
+ }
+
+ /* انیمیشن متن */
+ .text-gradient {
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f59e0b 100%);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     background-size: 200% auto;
+     animation: gradient 3s ease infinite;
+ }
